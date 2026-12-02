@@ -31,7 +31,8 @@ Ground rules:
   installing on the Mac.
 - **Keep it native.** Standard AppKit controls, Apple's wording and layout conventions,
   no custom chrome.
-- **No background processes.** SnowAir runs only while its window is open.
+- **Stay light in the background.** The only background part is the optional reconnect job,
+  which must exit straight away when the Mac is online.
 - **Never log or report passwords.**
 - Add a test for every behaviour change. The window logic can be tested with the
   AppKit stand-ins in `tests/stubs/`.

@@ -46,7 +46,7 @@ included, is still made by Mac OS X itself, as plain WPA2-Personal with AES.
 - **Feels like part of the system.** It's a real Aqua window with a live network list, signal bars, lock icons, a checkmark on your current network and a pulsing blue **Join** button.
 - **Remembers passwords** in your own login keychain, so the next time it's a single click.
 - **Says why it can't join** instead of failing silently: WPA3-only routers, routers that require PMF, company networks.
-- **Nothing in the background.** No daemons, no menu-bar extras, no login items. It runs only while it's open.
+- **Reconnects by itself** after sleep (closing the lid) or whenever the Mac drops off Wi-Fi, within about 10–20 seconds. The window tells you when this is on, and one checkbox turns it off. No menu-bar extras, no login items.
 - **No dependencies.** It uses the Python 2.6 and PyObjC that come with Mac OS X 10.6. Nothing to install besides the app.
 - **Troubleshooting report** built in (*Help › Save Troubleshooting Report*), with no passwords in it.
 - **Free software** under the GNU GPL v3.
@@ -61,7 +61,7 @@ included, is still made by Mac OS X itself, as plain WPA2-Personal with AES.
 3. Open SnowAir from your Applications folder. The first time, Mac OS X asks whether you
    want to open an application downloaded from the Internet: click **Open**.
 
-To uninstall, drag SnowAir to the Trash. To also remove remembered passwords, open
+To uninstall, untick **Reconnect automatically**, then drag SnowAir to the Trash. To also remove remembered passwords, open
 *Keychain Access* and delete the items named **SnowAir: …**.
 
 ## Using SnowAir
@@ -71,15 +71,18 @@ To uninstall, drag SnowAir to the Trash. To also remove remembered passwords, op
 3. Type the **network password**, then your **Mac password** when asked. Joining a network
    changes system network settings, so Mac OS X asks for an administrator.
 
-That's all. SnowAir remembers the network password, and Mac OS X usually reconnects on its
-own after that. If it doesn't, open SnowAir and click **Join** again.
+That's all. With **Reconnect automatically** ticked (the default), the Mac rejoins the network
+by itself after sleep or a dropout, even with SnowAir closed. The status line shows
+*…reconnects automatically after sleep* when this is on.
 
 | Button / menu | What it does |
 |---|---|
 | **Join** | Joins the selected network. |
-| **Forget** | Deletes the remembered password, and the network's entry in Mac OS X's own list. |
+| **Forget** | Deletes the remembered password, stops reconnecting to it, and removes the network's entry in Mac OS X's own list. |
+| **Reconnect automatically** | Rejoins saved networks after sleep or a dropout. Untick it to turn this off completely. |
 | **Refresh** (⌘R) | Scans again. The list also refreshes itself every 20 seconds. |
 | **Network › Open Network Preferences…** | Opens System Preferences › Network. |
+| **Help › Show Log** | Opens SnowAir's log in Console: every join, reconnect and error, with times. |
 | **Help › Save Troubleshooting Report…** | Puts *SnowAir report.txt* on your Desktop. |
 
 ## What can it join?
@@ -104,8 +107,13 @@ own after that. If it doesn't, open SnowAir and click **Join** again.
 
 - **Passwords** are stored only in *your* login keychain (service `SnowAir`), the same
   place Mac OS X keeps its own.
-- **Administrator rights** are used only while joining, through Mac OS X's standard password
-  dialog. Nothing is installed with them and nothing keeps running.
+- **Administrator rights** are asked for through Mac OS X's standard password dialog when you
+  join, forget, or turn automatic reconnect on or off.
+- **Automatic reconnect** is a small system job (`/Library/LaunchDaemons/com.snowair.reconnect.plist`)
+  that checks the connection every 10 seconds and exits straight away when you're online.
+  To reconnect without you, it keeps the passwords of the networks you joined in
+  `/Library/Application Support/SnowAir/networks.plist`, readable only by the system (root).
+  Unticking the checkbox removes the job.
 - While joining, the network password is passed to the root helper in a private temporary
   file (mode 600) that is deleted right away. It never appears on a command line.
 - SnowAir talks to nothing on the Internet. The only network activity is scanning and joining.

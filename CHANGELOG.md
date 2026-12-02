@@ -16,6 +16,14 @@ First public release.
 - Also joins WPA2, WPA, WEP and open networks.
 - Clear explanations for networks that 10.6 can't join: WPA3-only, PMF required,
   enterprise (802.1X).
+- Automatic reconnect after sleep or a dropout. It waits while the Mac is still getting an
+  address, never runs at the same time as a join from the window, and takes WPA2/WPA3
+  networks it looks after out of Snow Leopard's own list so its user-name box stops
+  interfering. Joins retry once with a fresh scan when the network was missed or the card
+  was busy.
+- *Help › Show Log* opens SnowAir's log in Console.
+- Automatic reconnect (a small launchd job, on by default,
+  one checkbox to turn it off), with the state shown in the window.
 - Network passwords remembered in the user's login keychain; **Forget** removes them, and
   Snow Leopard's own entry for the network.
 - *Help › Save Troubleshooting Report…*: a password-free report on the Desktop.
