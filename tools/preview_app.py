@@ -37,7 +37,8 @@ def fan(x, y, bars, color):
 
 def lock(x, y, color):
     return ('<rect x="%.1f" y="%.1f" width="8" height="6.5" rx="1" fill="%s"/>'
-            '<path d="M%.1f %.1f v-2.3 a2.3 2.3 0 0 1 4.6 0 v2.3" stroke="%s" stroke-width="1.3" fill="none"/>'
+            '<path d="M%.1f %.1f v-2.3 a2.3 2.3 0 0 1 4.6 0 v2.3" stroke="%s" '
+            'stroke-width="1.3" fill="none"/>'
             % (x, y + 6.5, color, x + 1.7, y + 6.5, color))
 
 
@@ -107,9 +108,10 @@ def svg(icon_b64):
 
   <image x="18" y="{IY}" width="64" height="64" xlink:href="data:image/png;base64,{ICON}"/>
   <text x="92" y="{T1}" font-family="{F}" font-size="14" font-weight="bold" fill="#000">Wi-Fi Networks</text>
-  <text x="92" y="{T2}" font-family="{F}" font-size="11" fill="#808080">Connected to “Home” — reconnects automatically after sleep</text>
+  <text x="92" y="{T2}" font-family="{F}" font-size="11" fill="#808080">{STATUS}</text>
   <rect x="{RX}" y="{RY}" width="66" height="22" rx="3" fill="url(#tex)" stroke="#8c8c8c"/>
-  <text x="{RTX}" y="{RTY}" text-anchor="middle" font-family="{F}" font-size="11.5" fill="#1a1a1a">Refresh</text>
+  <text x="{RTX}" y="{RTY}" text-anchor="middle"
+        font-family="{F}" font-size="11.5" fill="#1a1a1a">Refresh</text>
 
   <rect x="{TX}" y="{TY}" width="{TWW}" height="{TH}" fill="#fff" stroke="#8e8e8e"/>
   {ROWS}
@@ -123,7 +125,8 @@ def svg(icon_b64):
   <rect x="20" y="{BY}" width="86" height="21" rx="10.5" fill="url(#btn)" stroke="#8a8a8a"/>
   <text x="63" y="{BTY}" text-anchor="middle" font-family="{F}" font-size="13" fill="#000">Forget</text>
   <rect x="126" y="{CBY}" width="13" height="13" rx="2.5" fill="url(#aqua)" stroke="#4a7ec0"/>
-  <path d="M129 {CK1} l3 3 l5 -7" stroke="#0d2a55" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M129 {CK1} l3 3 l5 -7" stroke="#0d2a55" stroke-width="1.8" fill="none"
+        stroke-linecap="round" stroke-linejoin="round"/>
   <text x="145" y="{CBT}" font-family="{F}" font-size="12" fill="#000">Reconnect automatically</text>
   <rect x="{JX}" y="{BY}" width="86" height="21" rx="10.5" fill="url(#aqua)" stroke="#3567a8"/>
   <rect x="{JX2}" y="{BY2}" width="76" height="8" rx="4" fill="#fff" opacity="0.5"/>
@@ -137,6 +140,7 @@ def svg(icon_b64):
         HTY=ty + 13, NX=tx + 46, SX=tx + 290, L1=tx + 42, L2=tx + 284, ROWS=''.join(rows),
         BY=TB + 389, BTY=TB + 404, BY2=TB + 390, JX=W - 106, JX2=W - 101, JTX=W - 63,
         CBY=TB + 393, CK1=TB + 399, CBT=TB + 404,
+        STATUS=u'Connected to \u201cHome\u201d \u2014 reconnects automatically after sleep',
         LIGHTDEFS='', LIGHTS=light(14, 11, '#ff8f85', '#d9382e', '#9c2a22') +
         light(34, 11, '#ffd97a', '#e0a21d', '#9a7213') + light(54, 11, '#a6ec8c', '#4fa83a', '#33762a'))
 
