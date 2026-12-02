@@ -23,6 +23,11 @@
 </p>
 
 
+<p align="center">
+  <img src="docs/images/screenshot.png" width="560" alt="The SnowAir window on Mac OS X Snow Leopard: Wi-Fi networks with signal bars, lock icons and security type; Forget and Join buttons and a Reconnect automatically checkbox">
+  <br><sub>Illustration of the SnowAir window.</sub>
+</p>
+
 ---
 
 ## Why SnowAir?
@@ -149,7 +154,7 @@ The disk image is built with `xorriso` as a read-only HFS+ volume, laid out with
 ```
 src/            the app: app.py (window), snowair.py (Wi-Fi engine), launcher.sh, Info.plist
 art/            dmg_background.py (disk-image window artwork)
-tools/          make_icns.py, build_app.py, build_dmg.py, hfsplus.py
+tools/          make_icns.py, build_app.py, build_dmg.py, hfsplus.py, preview_app.py
 tests/          pytest suite (+ stand-ins for PyObjC in tests/stubs)
 docs/           how-it-works.md, troubleshooting.md, building.md, images/
 ```

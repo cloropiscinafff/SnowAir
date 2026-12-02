@@ -35,6 +35,7 @@ dmg: $(DMG)
 # pictures used by README.md
 docs-images: $(ICNS)
 	cp $(DIST)/icon-png/icon_512.png docs/images/icon.png
+	$(PYTHON) tools/preview_app.py $(DIST)/icon-png/icon_128.png docs/images/screenshot.png
 
 test:
 	$(PYTHON) -m pytest -q tests
