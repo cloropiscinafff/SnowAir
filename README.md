@@ -22,10 +22,6 @@
   <a href="docs/building.md">Building</a>
 </p>
 
-<p align="center">
-  <img src="docs/images/app-window.png" width="560" alt="Illustration of the SnowAir window: a list of Wi-Fi networks with signal strength, lock icons and security type, and Forget and Join buttons">
-  <br><sub>Illustration of the SnowAir window.</sub>
-</p>
 
 ---
 
@@ -153,7 +149,7 @@ The disk image is built with `xorriso` as a read-only HFS+ volume, laid out with
 ```
 src/            the app: app.py (window), snowair.py (Wi-Fi engine), launcher.sh, Info.plist
 art/            dmg_background.py (disk-image window artwork)
-tools/          build_app.py, build_dmg.py, hfsplus.py, preview_app.py
+tools/          make_icns.py, build_app.py, build_dmg.py, hfsplus.py
 tests/          pytest suite (+ stand-ins for PyObjC in tests/stubs)
 docs/           how-it-works.md, troubleshooting.md, building.md, images/
 ```
