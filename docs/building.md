@@ -70,9 +70,9 @@ python3 tools/hfsplus.py dist/SnowAir-1.0.dmg
    release, also set `PROJECT_URL` in `src/app.py` to your repository's address; the app's
    *Help › SnowAir Website* opens it.
 2. `make check dmg`
-3. Tag the commit with `v<version>` and push the tag. The GitHub workflow builds the DMG
-   and attaches it, with its SHA-256, to a draft release.
-4. Test the DMG on a Snow Leopard Mac before publishing the release.
+3. Push. The GitHub workflow runs the tests and builds the DMG as a downloadable artifact.
+4. Test the DMG on a Snow Leopard Mac, then create a release for tag `v<version>` and attach
+   `SnowAir-<version>.dmg` and its `.sha256`.
 
 ## Working on the app
 
